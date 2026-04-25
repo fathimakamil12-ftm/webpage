@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fathima Kamil — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #F0D080;
+      --deep-teal: #0A2E38;
+      --teal: #0D4F5C;
+      --teal-mid: #1A7A8A;
+      --accent-red: #8B2635;
+      --accent-crimson: #C1344A;
+      --jade: #2A7A5A;
+      --jade-light: #3DAA7A;
+      --cream: #F5EDD8;
+      --off-white: #FAF6EE;
+      --dark-bg: #061820;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--dark-bg);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(6,24,32,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+    .nav-logo {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 6rem 4rem 4rem;
+    }
+
+    /* Animated background */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, rgba(13,79,92,0.5) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(42,122,90,0.3) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 10%, rgba(139,38,53,0.3) 0%, transparent 50%),
+                  linear-gradient(135deg, #061820 0%, #0A2E38 50%, #061820 100%);
+    }
+
+    /* Decorative grid pattern */
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: 
+        linear-gradient(var(--gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Floating particles */
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) translateX(var(--drift)) scale(1); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1200px; margin: 0 auto; width: 100%;
+    }
+
+    .hero-text { animation: slideInLeft 1s ease forwards; }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 40px; height: 1px; background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #A07830 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 300; font-style: italic;
+      color: var(--teal-mid); margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-desc {
+      font-size: 1rem; line-height: 1.8; font-weight: 300;
+      color: rgba(245,237,216,0.8); max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--gold) 0%, #A07830 100%);
+      color: var(--dark-bg);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.3s; display: inline-block;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid rgba(201,168,76,0.5);
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.3s; display: inline-block;
+    }
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ── RAYA SVG AVATAR ── */
+    .hero-avatar {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+      animation: slideInRight 1s ease 0.3s forwards;
+      opacity: 0;
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .avatar-wrapper {
+      position: relative; width: 420px; height: 480px;
+    }
+
+    /* Rotating outer ring */
+    .ring-outer {
+      position: absolute; top: 50%; left: 50%;
+      width: 380px; height: 380px;
+      margin: -190px 0 0 -190px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.2);
+      animation: rotateSlow 30s linear infinite;
+    }
+    @keyframes rotateSlow { to { transform: rotate(360deg); } }
+
+    .ring-inner {
+      position: absolute; top: 50%; left: 50%;
+      width: 310px; height: 310px;
+      margin: -155px 0 0 -155px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201,168,76,0.3);
+      animation: rotateSlow 20s linear infinite reverse;
+    }
+
+    /* Glowing orb behind figure */
+    .orb {
+      position: absolute; top: 50%; left: 50%;
+      width: 260px; height: 260px;
+      margin: -130px 0 0 -130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,79,92,0.8) 0%, rgba(6,24,32,0.3) 70%, transparent 100%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Animated SVG figure */
+    .raya-svg {
+      position: absolute; top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 320px; height: 480px;
+      filter: drop-shadow(0 0 20px rgba(13,79,92,0.8))
+              drop-shadow(0 0 40px rgba(201,168,76,0.3));
+    }
+
+    /* Ray beams around figure */
+    .ray-beams {
+      position: absolute; top: 50%; left: 50%;
+      width: 0; height: 0;
+    }
+    .ray {
+      position: absolute;
+      width: 2px;
+      transform-origin: 0 0;
+      animation: rayPulse 2s ease-in-out infinite;
+    }
+    @keyframes rayPulse {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Floating orb particles around Raya */
+    .magic-particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: magicFloat 4s ease-in-out infinite;
+    }
+    @keyframes magicFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+    }
+
+    /* ── SKILLS SECTION ── */
+    .skills-section {
+      padding: 7rem 4rem;
+      position: relative;
+      background: linear-gradient(180deg, var(--dark-bg) 0%, #0A2230 50%, var(--dark-bg) 100%);
+    }
+
+    .section-header {
+      text-align: center; margin-bottom: 4rem;
+    }
+    .section-eyebrow {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.4em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      background: linear-gradient(135deg, var(--cream) 0%, var(--gold-light) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-divider {
+      width: 80px; height: 2px; margin: 1.5rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .skill-card {
+      background: rgba(13,79,92,0.12);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: all 0.4s;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .skill-card:hover {
+      background: rgba(13,79,92,0.25);
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+    .skill-card:hover::before { opacity: 1; }
+
+    .skill-icon {
+      font-size: 2.2rem; margin-bottom: 1rem;
+    }
+    .skill-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 0.9rem; color: var(--gold);
+      margin-bottom: 0.8rem; letter-spacing: 0.05em;
+    }
+    .skill-desc {
+      font-size: 0.88rem; line-height: 1.7;
+      color: rgba(245,237,216,0.7); font-weight: 300;
+    }
+    .skill-bar-wrap {
+      margin-top: 1.2rem; background: rgba(255,255,255,0.06);
+      height: 3px; border-radius: 2px; overflow: hidden;
+    }
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-mid), var(--gold));
+      border-radius: 2px;
+      animation: growBar 1.5s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      padding: 5rem 4rem;
+      display: flex; align-items: center; gap: 5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .about-image-wrap {
+      flex-shrink: 0;
+      width: 200px; height: 200px;
+      position: relative;
+    }
+    .about-hexagon {
+      width: 200px; height: 200px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--deep-teal) 100%);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      border: none; position: relative;
+      animation: hexPulse 3s ease-in-out infinite;
+    }
+    @keyframes hexPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(13,79,92,0.6)); }
+      50% { filter: drop-shadow(0 0 25px rgba(201,168,76,0.4)); }
+    }
+    .about-text h2 {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.8rem; color: var(--gold-light);
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.9; font-weight: 300;
+      color: rgba(245,237,216,0.82); max-width: 560px;
+    }
+    .about-tags {
+      display: flex; gap: 0.6rem; flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .tag {
+      padding: 0.3rem 0.9rem;
+      border: 1px solid rgba(201,168,76,0.35);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold);
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      font-size: 0.82rem; font-weight: 300;
+      color: rgba(245,237,216,0.4);
+      letter-spacing: 0.1em;
+    }
+    footer span { color: var(--gold); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-avatar { order: -1; }
+      .avatar-wrapper { width: 280px; height: 320px; }
+      .raya-svg { width: 220px; height: 330px; }
+      .ring-outer { width: 260px; height: 260px; margin: -130px 0 0 -130px; }
+      .ring-inner { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+      .skills-section { padding: 4rem 1.5rem; }
+      .about-strip { flex-direction: column; gap: 2rem; padding: 4rem 1.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">FK</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- FLOATING PARTICLES -->
+  <div class="particles" id="particles"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Welcome to my portfolio</p>
+        <h1 class="hero-name">Fathima<br/>Kamil</h1>
+        <p class="hero-title">IT & Management Undergraduate · University of Moratuwa</p>
+        <p class="hero-desc">
+          First-year student in the Information Technology &amp; Management programme,
+          passionate about web design, multimedia, and creating digital experiences
+          that blend creativity with technology.
+        </p>
+        <div class="hero-cta">
+          <a href="blog.html" class="btn-primary">Read My Blog</a>
+          <a href="contact.html" class="btn-outline">Get In Touch</a>
+        </div>
+      </div>
+
+      <!-- RAYA-INSPIRED SVG AVATAR -->
+      <div class="hero-avatar">
+        <div class="avatar-wrapper">
+          <div class="ring-outer">
+            <!-- Gem markers on outer ring -->
+            <svg width="100%" height="100%" viewBox="0 0 380 380" style="position:absolute;">
+              <polygon points="190,8 196,20 184,20" fill="#C9A84C" opacity="0.7"/>
+              <polygon points="190,372 196,360 184,360" fill="#C9A84C" opacity="0.7"/>
+              <polygon points="8,190 20,196 20,184" fill="#C9A84C" opacity="0.7"/>
+              <polygon points="372,190 360,196 360,184" fill="#C9A84C" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="ring-inner"></div>
+          <div class="orb"></div>
+
+          <!-- RAY BEAMS -->
+          <div class="ray-beams">
+            <svg width="400" height="400" style="position:absolute;left:-200px;top:-200px;" viewBox="0 0 400 400">
+              <defs>
+                <radialGradient id="rayGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- 12 rays emanating outward -->
+              <g style="animation: rotateSlow2 15s linear infinite;">
+                <line x1="200" y1="200" x2="200" y2="20" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.4"/>
+                <line x1="200" y1="200" x2="290" y2="50" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.35"/>
+                <line x1="200" y1="200" x2="360" y2="120" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.3"/>
+                <line x1="200" y1="200" x2="380" y2="200" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.4"/>
+                <line x1="200" y1="200" x2="360" y2="280" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.35"/>
+                <line x1="200" y1="200" x2="290" y2="350" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.3"/>
+                <line x1="200" y1="200" x2="200" y2="380" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.4"/>
+                <line x1="200" y1="200" x2="110" y2="350" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.35"/>
+                <line x1="200" y1="200" x2="40" y2="280" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.3"/>
+                <line x1="200" y1="200" x2="20" y2="200" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.4"/>
+                <line x1="200" y1="200" x2="40" y2="120" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.35"/>
+                <line x1="200" y1="200" x2="110" y2="50" stroke="url(#rayGrad)" stroke-width="1.5" opacity="0.3"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- RAYA CHARACTER SVG -->
+          <svg class="raya-svg" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="skinGrad" cx="50%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#D4956A"/>
+                <stop offset="100%" stop-color="#B0724A"/>
+              </radialGradient>
+              <radialGradient id="cloakGrad" cx="50%" cy="20%" r="80%">
+                <stop offset="0%" stop-color="#1A5A6A"/>
+                <stop offset="100%" stop-color="#0A2E38"/>
+              </radialGradient>
+              <linearGradient id="swordGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E8E8E0"/>
+                <stop offset="50%" stop-color="#C9A84C"/>
+                <stop offset="100%" stop-color="#8899AA"/>
+              </linearGradient>
+              <linearGradient id="glowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7FFFDF" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#00BBAA" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="softGlow">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <clipPath id="bodyClip">
+                <rect x="0" y="0" width="320" height="480"/>
+              </clipPath>
+            </defs>
+
+            <!-- Ambient glow below feet -->
+            <ellipse cx="160" cy="450" rx="80" ry="15" fill="rgba(0,200,180,0.18)" filter="url(#softGlow)"/>
+
+            <!-- CLOAK / CAPE flowing behind -->
+            <path d="M110,160 Q80,220 70,310 Q65,360 80,400 Q100,420 120,415 Q130,350 135,280 Q138,220 140,180 Z"
+                  fill="url(#cloakGrad)" opacity="0.9"/>
+            <path d="M210,160 Q240,220 250,310 Q255,360 240,400 Q220,420 200,415 Q190,350 185,280 Q182,220 180,180 Z"
+                  fill="url(#cloakGrad)" opacity="0.9"/>
+            <!-- Cloak trim (gold) -->
+            <path d="M110,160 Q80,220 70,310 Q65,360 80,400" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.7"/>
+            <path d="M210,160 Q240,220 250,310 Q255,360 240,400" fill="none" stroke="#C9A84C" stroke-width="2" opacity="0.7"/>
+
+            <!-- BODY / TUNIC -->
+            <path d="M120,170 Q110,200 108,260 Q107,300 110,340 L210,340 Q213,300 212,260 Q210,200 200,170 Z"
+                  fill="#0D4F5C"/>
+            <!-- Tunic decorative pattern -->
+            <path d="M138,195 L182,195 M136,215 L184,215 M134,235 L186,235" 
+                  stroke="#C9A84C" stroke-width="0.8" opacity="0.5"/>
+            <!-- Sash / belt -->
+            <rect x="112" y="255" width="96" height="14" rx="2" fill="#8B2635" opacity="0.9"/>
+            <rect x="112" y="256" width="96" height="3" fill="#C1344A" opacity="0.5"/>
+            <!-- Gold buckle -->
+            <rect x="153" y="255" width="14" height="14" rx="1" fill="#C9A84C"/>
+            <rect x="156" y="258" width="8" height="8" rx="1" fill="#0A2E38"/>
+
+            <!-- LEGS -->
+            <rect x="125" y="340" width="28" height="90" rx="6" fill="#0A3A45"/>
+            <rect x="167" y="340" width="28" height="90" rx="6" fill="#0A3A45"/>
+            <!-- Leg wraps -->
+            <line x1="125" y1="370" x2="153" y2="370" stroke="#C9A84C" stroke-width="1.5" opacity="0.5"/>
+            <line x1="167" y1="370" x2="195" y2="370" stroke="#C9A84C" stroke-width="1.5" opacity="0.5"/>
+            <!-- Boots -->
+            <path d="M122,425 Q118,435 115,445 Q112,455 120,458 L153,458 Q158,455 155,445 L153,425 Z"
+                  fill="#0A2230"/>
+            <path d="M165,425 Q161,435 158,445 Q155,455 163,458 L196,458 Q201,455 198,445 L195,425 Z"
+                  fill="#0A2230"/>
+            <!-- Boot trim -->
+            <line x1="118" y1="428" x2="152" y2="428" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+            <line x1="161" y1="428" x2="195" y2="428" stroke="#C9A84C" stroke-width="1.5" opacity="0.6"/>
+
+            <!-- ARMS -->
+            <!-- Left arm holding sword -->
+            <path d="M120,175 Q100,200 88,230 Q80,255 82,270" fill="none" stroke="url(#skinGrad)" stroke-width="16" stroke-linecap="round"/>
+            <!-- Right arm relaxed -->
+            <path d="M200,175 Q218,200 224,225 Q228,245 226,260" fill="none" stroke="url(#skinGrad)" stroke-width="16" stroke-linecap="round"/>
+
+            <!-- HANDS -->
+            <ellipse cx="82" cy="275" rx="10" ry="10" fill="url(#skinGrad)"/>
+            <ellipse cx="226" cy="264" rx="10" ry="10" fill="url(#skinGrad)"/>
+
+            <!-- SWORD (diagonal, held in left hand) -->
+            <!-- Hilt -->
+            <rect x="64" y="268" width="28" height="7" rx="3" fill="#C9A84C" transform="rotate(-30,78,271)"/>
+            <!-- Grip wrap -->
+            <rect x="73" y="276" width="7" height="22" rx="2" fill="#8B2635" transform="rotate(-30,76,287)"/>
+            <!-- Blade -->
+            <path d="M68,295 L38,360 Q36,365 40,368 Q44,366 46,362 L78,300 Z"
+                  fill="url(#swordGrad)" filter="url(#glow)"/>
+            <!-- Blade glow -->
+            <path d="M68,295 L38,360 Q37,364 40,367" fill="none" stroke="#7FFFDF" stroke-width="1" opacity="0.7" filter="url(#glow)"/>
+
+            <!-- NECK -->
+            <rect x="150" y="140" width="20" height="32" rx="4" fill="url(#skinGrad)"/>
+
+            <!-- HEAD -->
+            <ellipse cx="160" cy="118" rx="36" ry="40" fill="url(#skinGrad)"/>
+
+            <!-- HAIR (long, dark, with bun detail) -->
+            <!-- Main hair mass -->
+            <path d="M126,100 Q122,70 130,50 Q138,30 160,26 Q182,30 190,50 Q198,70 194,100" fill="#1A1010"/>
+            <!-- Side hair strands -->
+            <path d="M126,100 Q112,110 108,130 Q106,150 112,160 Q118,165 122,155 Q124,140 126,125 Z" fill="#1A1010"/>
+            <path d="M194,100 Q208,110 212,130 Q214,150 208,160 Q202,165 198,155 Q196,140 194,125 Z" fill="#1A1010"/>
+            <!-- Top bun / topknot -->
+            <ellipse cx="160" cy="32" rx="18" ry="14" fill="#1A1010"/>
+            <!-- Bun gold ornament -->
+            <path d="M148,28 Q160,20 172,28 Q180,34 172,40 Q160,44 148,40 Q140,34 148,28 Z"
+                  fill="none" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="160" cy="24" r="4" fill="#C9A84C"/>
+            <circle cx="160" cy="24" r="2" fill="#0A2E38"/>
+            <!-- Gold hair pins -->
+            <line x1="148" y1="34" x2="138" y2="20" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="138" cy="20" r="2.5" fill="#C9A84C"/>
+            <line x1="172" y1="34" x2="182" y2="20" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="182" cy="20" r="2.5" fill="#C9A84C"/>
+
+            <!-- FACE FEATURES -->
+            <!-- Eyes -->
+            <ellipse cx="146" cy="118" rx="7" ry="5.5" fill="#1A1010"/>
+            <ellipse cx="174" cy="118" rx="7" ry="5.5" fill="#1A1010"/>
+            <!-- Eye shine -->
+            <circle cx="148" cy="116" r="2" fill="white"/>
+            <circle cx="176" cy="116" r="2" fill="white"/>
+            <!-- Eye glow - teal iris -->
+            <ellipse cx="146" cy="118" rx="4" ry="3.5" fill="#0D7A8A" opacity="0.6"/>
+            <ellipse cx="174" cy="118" rx="4" ry="3.5" fill="#0D7A8A" opacity="0.6"/>
+            <!-- Eyebrows -->
+            <path d="M139,110 Q146,107 153,110" fill="none" stroke="#1A1010" stroke-width="2" stroke-linecap="round"/>
+            <path d="M167,110 Q174,107 181,110" fill="none" stroke="#1A1010" stroke-width="2" stroke-linecap="round"/>
+            <!-- Nose -->
+            <path d="M157,122 Q160,126 163,122" fill="none" stroke="#A07050" stroke-width="1.2"/>
+            <!-- Mouth -->
+            <path d="M152,132 Q160,137 168,132" fill="none" stroke="#8B3030" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Lip color -->
+            <path d="M154,132 Q160,130 166,132 Q160,136 154,132 Z" fill="#C05060" opacity="0.7"/>
+            <!-- Cheek blush -->
+            <ellipse cx="140" cy="126" rx="8" ry="5" fill="#E07070" opacity="0.18"/>
+            <ellipse cx="180" cy="126" rx="8" ry="5" fill="#E07070" opacity="0.18"/>
+
+            <!-- Shoulder armor -->
+            <path d="M120,160 Q108,155 104,165 Q102,175 110,178 Q118,180 124,172 Z" fill="#0A2E38"/>
+            <path d="M120,160 Q108,155 104,165 Q102,175 110,178 Q118,180 124,172 Z"
+                  fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+            <path d="M200,160 Q212,155 216,165 Q218,175 210,178 Q202,180 196,172 Z" fill="#0A2E38"/>
+            <path d="M200,160 Q212,155 216,165 Q218,175 210,178 Q202,180 196,172 Z"
+                  fill="none" stroke="#C9A84C" stroke-width="1.5" opacity="0.7"/>
+
+            <!-- GLOWING ORB (Sisu orb held in right hand) -->
+            <circle cx="226" cy="264" r="16" fill="rgba(0,200,180,0.15)" filter="url(#softGlow)">
+              <animate attributeName="r" values="14;18;14" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="226" cy="264" r="10" fill="rgba(100,255,220,0.3)" filter="url(#glow)">
+              <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="226" cy="264" r="5" fill="#7FFFDF">
+              <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Orb sparkles -->
+            <g filter="url(#glow)">
+              <line x1="226" y1="248" x2="226" y2="244" stroke="#7FFFDF" stroke-width="1.5">
+                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
+              </line>
+              <line x1="242" y1="264" x2="246" y2="264" stroke="#7FFFDF" stroke-width="1.5">
+                <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.3s" repeatCount="indefinite"/>
+              </line>
+              <line x1="236" y1="254" x2="239" y2="251" stroke="#7FFFDF" stroke-width="1.5">
+                <animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
+              </line>
+            </g>
+
+            <!-- Light rays from orb -->
+            <g opacity="0.35" filter="url(#glow)">
+              <line x1="226" y1="264" x2="260" y2="240" stroke="#7FFFDF" stroke-width="1">
+                <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" repeatCount="indefinite"/>
+              </line>
+              <line x1="226" y1="264" x2="265" y2="270" stroke="#7FFFDF" stroke-width="1">
+                <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+              </line>
+              <line x1="226" y1="264" x2="248" y2="290" stroke="#7FFFDF" stroke-width="1">
+                <animate attributeName="opacity" values="0.2;0.6;0.2" dur="2s" begin="1s" repeatCount="indefinite"/>
+              </line>
+            </g>
+
+            <!-- Collar / necklace -->
+            <path d="M140,158 Q160,165 180,158" fill="none" stroke="#C9A84C" stroke-width="2"/>
+            <circle cx="160" cy="163" r="4" fill="#C9A84C"/>
+            <circle cx="148" cy="160" r="2.5" fill="#C9A84C" opacity="0.7"/>
+            <circle cx="172" cy="160" r="2.5" fill="#C9A84C" opacity="0.7"/>
+
+            <!-- Gem on forehead (third eye / bindi style) -->
+            <circle cx="160" cy="106" r="3.5" fill="#C9A84C"/>
+            <circle cx="160" cy="106" r="1.8" fill="#0A2E38"/>
+
+          </svg>
+
+          <!-- Magic floating particles around the figure -->
+          <div class="magic-particle" style="width:8px;height:8px;background:rgba(0,200,180,0.8);top:15%;left:75%;animation-delay:0s;animation-duration:3.5s;box-shadow:0 0 8px #00C8B4;"></div>
+          <div class="magic-particle" style="width:5px;height:5px;background:rgba(201,168,76,0.9);top:30%;left:20%;animation-delay:1s;animation-duration:4s;box-shadow:0 0 6px #C9A84C;"></div>
+          <div class="magic-particle" style="width:6px;height:6px;background:rgba(0,200,180,0.7);top:60%;left:82%;animation-delay:2s;animation-duration:3s;box-shadow:0 0 8px #00C8B4;"></div>
+          <div class="magic-particle" style="width:4px;height:4px;background:rgba(201,168,76,0.8);top:75%;left:18%;animation-delay:0.5s;animation-duration:4.5s;box-shadow:0 0 6px #C9A84C;"></div>
+          <div class="magic-particle" style="width:7px;height:7px;background:rgba(193,52,74,0.7);top:45%;left:12%;animation-delay:1.5s;animation-duration:3.8s;box-shadow:0 0 8px #C1344A;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section style="padding:0 4rem;">
+    <div class="about-strip">
+      <div class="about-image-wrap">
+        <div class="about-hexagon">🎓</div>
+      </div>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          I'm Fathima Kamil, a first-year student in the Information Technology &amp; Management
+          (ITM) programme at the <strong style="color:var(--gold-light);">University of Moratuwa</strong>.
+          I have a deep passion for multimedia technologies, interactive web design, and crafting
+          digital experiences that blend artistry with functionality. I'm on a journey to grow
+          into a well-rounded IT professional who understands both the creative and technical
+          dimensions of digital innovation.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Web Design</span>
+          <span class="tag">HTML · CSS · JS</span>
+          <span class="tag">Multimedia</span>
+          <span class="tag">UX / UI</span>
+          <span class="tag">University of Moratuwa</span>
+          <span class="tag">ITM · 1st Year</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section">
+    <div class="section-header">
+      <span class="section-eyebrow">What I bring to the table</span>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Web Development</div>
+        <div class="skill-desc">Building structured, semantic, and accessible web pages using HTML5, CSS3, and JavaScript with a focus on clean code and responsive design.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">UI / UX Design</div>
+        <div class="skill-desc">Creating intuitive interfaces with strong visual hierarchy, thoughtful color theory, and user-centered design principles that prioritize experience.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:72%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">Responsive Design</div>
+        <div class="skill-desc">Crafting fluid layouts using CSS Flexbox, Grid, and media queries to ensure perfect presentation across mobile, tablet, and desktop devices.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:78%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">Multimedia Production</div>
+        <div class="skill-desc">Understanding animation principles, video editing basics, and the role of multimedia in enriching user engagement in digital environments.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:68%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-name">Programming Fundamentals</div>
+        <div class="skill-desc">Solid foundation in programming logic, algorithms, and problem-solving using Python and JavaScript gained through academic coursework.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:65%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✍️</div>
+        <div class="skill-name">Technical Writing</div>
+        <div class="skill-desc">Communicating complex technical concepts clearly through structured writing, as demonstrated in published Medium articles and coursework documentation.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%;"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>Fathima Kamil</span> · University of Moratuwa · ITM</p>
+  </footer>
+
+  <script>
+    // Generate floating particles
+    const container = document.getElementById('particles');
+    const colors = ['rgba(201,168,76,', 'rgba(13,122,138,', 'rgba(0,200,180,', 'rgba(193,52,74,'];
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 4 + 2;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const opacity = Math.random() * 0.5 + 0.2;
+      p.style.cssText = `
+        width:${size}px; height:${size}px;
+        background:${color}${opacity});
+        left:${Math.random() * 100}%;
+        box-shadow: 0 0 ${size*2}px ${color}0.5);
+        --drift: ${(Math.random()-0.5)*100}px;
+        animation-duration: ${Math.random()*15+8}s;
+        animation-delay: ${Math.random()*10}s;
+      `;
+      container.appendChild(p);
+    }
+
+    // Smooth scroll active nav
+    const links = document.querySelectorAll('.nav-links a');
+    links.forEach(l => {
+      if (l.getAttribute('href') === window.location.pathname.split('/').pop() || 
+          (window.location.pathname.endsWith('/') && l.getAttribute('href') === 'index.html')) {
+        l.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
